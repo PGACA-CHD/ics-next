@@ -371,7 +371,6 @@ export default function NewHeroSection({ T, ROUTES = {} }) {
               rel="noopener noreferrer"
               className="nhero-review-link"
             >
-              31+ real reviews
             </a>
           </div>
 
