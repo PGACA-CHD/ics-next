@@ -326,11 +326,11 @@ export default function Page() {
                   <span style={{ fontSize: 10, fontWeight: 700, letterSpacing: '2px', textTransform: 'uppercase', color: 'rgba(255,255,255,0.55)', fontFamily: HV }}>At a Glance</span>
                 </div>
                 {[
-                  { label: 'Avg. registration time', val: 20, suffix: ' days' },
+                  { label: 'Typical engagement timeline', val: 20, suffix: ' days' },
                   { label: 'Process', text: '100% online — no India visit' },
                   { label: 'FDI — most sectors', val: 100, suffix: '% permitted' },
                   { label: 'ECTA in force', text: 'Since Dec 2022' },
-                  { label: 'Max govt. fee', val: 360, prefix: 'A$' },
+                  { label: <>Max govt. fee (payable to <a href="https://www.mca.gov.in" target="_blank" rel="noopener noreferrer" style={{ color: '#c8870a', textDecoration: 'underline' }}>MCA</a>)</>, val: 360, prefix: 'A$' },
                 ].map((row, i, arr) => (
                   <div key={i} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '15px 22px', borderBottom: i < arr.length - 1 ? '1px solid rgba(0,0,0,0.07)' : 'none', gap: 16 }}>
                     <span style={{ fontSize: 13, color: '#000', fontFamily: HV }}>{row.label}</span>
@@ -340,7 +340,7 @@ export default function Page() {
                   </div>
                 ))}
                 <div style={{ padding: '13px 22px', background: 'rgba(9,48,36,0.05)', borderRadius: '0 0 15px 15px', borderTop: '1px solid rgba(9,48,36,0.10)' }}>
-                  <p style={{ fontSize: 12, color: '#000', margin: 0, lineHeight: 1.6, fontFamily: HV }}>Ex-Big 4 CA team — end to end, from structure advice to incorporation certificate.</p>
+                  <p style={{ fontSize: 12, color: '#000', margin: 0, lineHeight: 1.6, fontFamily: HV }}>Ex-Big 4 CA team — structure advice, FDI analysis, tax planning, and filing support.</p>
                 </div>
               </div>
             </Fade>
