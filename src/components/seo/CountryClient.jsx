@@ -2,6 +2,7 @@
 import { useRouter } from 'next/navigation';
 import { T } from '@/lib/config';
 import { SEOPageLayout, SEOSection, SEOSteps, SEOClientStory, SEOFAQs, SEOCTAStrip } from '@/components/seo/SEOComponents';
+import GovernmentDisclosure from '@/components/shared/GovernmentDisclosure';
 
 const COUNTRY_DATA = {
   us: {
@@ -222,6 +223,8 @@ function SEOCountryPage({ country, setPage }) {
       </SEOSection>
 
       <SEOCTAStrip setPage={setPage}/>
+
+      <GovernmentDisclosure />
     </SEOPageLayout>
   );
 }
