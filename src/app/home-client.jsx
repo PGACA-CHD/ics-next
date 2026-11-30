@@ -4,6 +4,7 @@ import dynamic from 'next/dynamic';
 import { T, CALENDLY_URL, PHONE, PHONE_RAW } from '@/lib/config';
 import { submitToZoho, trackConsultationRequest, trackGuideDownload, trackWhatsApp } from '@/lib/utils';
 import NewHeroSection from './NewHeroSection';
+import GovernmentDisclosure from '@/components/shared/GovernmentDisclosure';
 
 const PricingTabsSection = dynamic(() => import('./pricing'));
 const WhatWeDoSection = dynamic(() => import('./WhatWeDoSection'));
@@ -911,6 +912,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <GovernmentDisclosure />
     </div>
   );
 }
