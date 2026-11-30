@@ -3,6 +3,7 @@ import { useState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import { T } from '@/lib/config';
 import PricingSection from '@/app/PricingSection';
+import GovernmentDisclosure from '@/components/shared/GovernmentDisclosure';
 
 const ROUTES = {
   home: '/', services: '/setup', gcc: '/post-setup', tax: '/international-tax',
@@ -796,6 +797,8 @@ export default function Page() {
           </div>
         </div>
       </section>
+
+      <GovernmentDisclosure />
 
     </div>
   );
