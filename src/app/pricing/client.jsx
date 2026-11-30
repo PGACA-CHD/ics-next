@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { T, PHONE_RAW } from '@/lib/config';
-import { submitToZoho, trackConsultationRequest } from '@/lib/utils';
+import { submitToZoho } from '@/lib/utils';
 import GovernmentDisclosure from '@/components/shared/GovernmentDisclosure';
 
 const CURRENCIES = [
@@ -378,7 +378,6 @@ function QuoteModal({ pkg, currency, onClose }) {
       setStatus('success');
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({ event: 'generate_lead', lead_source: 'pricing_quote', lead_package: selectedPkg, lead_email: f.email });
-      trackConsultationRequest('Pricing Quote Modal');
     } catch { setStatus('error'); }
   };
 
