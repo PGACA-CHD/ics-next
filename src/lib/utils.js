@@ -44,6 +44,7 @@ export function submitToZoho({ firstName, lastName, email, mobile, company, coun
 
     document.body.appendChild(form);
     form.submit();
+    trackEvent('generate_lead', { event_category: 'form', event_label: source || 'website_form' });
 
     setTimeout(() => {
       try { document.body.removeChild(form); } catch(e) {}
