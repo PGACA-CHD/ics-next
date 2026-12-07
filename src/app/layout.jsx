@@ -99,17 +99,14 @@ export default function RootLayout({ children }) {
           gtag('config', '${GA4_ID}', { send_page_view: false, transport_type: 'beacon' });
           gtag('config', '${GAD_ID}');
         ` }} />
-      <script
-        id="zsiq-init"
-        dangerouslySetInnerHTML={{
-          __html: `window.$zoho=window.$zoho||{};$zoho.salesiq=$zoho.salesiq||{ready:function(){}};`,
-        }}
-      />
-      <script
-        id="zsiqscript"
-        src="https://salesiq.zohopublic.in/widget?wc=siqf5cbb020dad2aaae022a7ce97450b6e92be6fba993e5c4e1a9adeeaa78268ffaea845a1c952b3a4eee4e0b40d01f7554"
-        defer
-      />
+        <Script id="zsiq-init" strategy="afterInteractive">
+          {`window.$zoho=window.$zoho||{};$zoho.salesiq=$zoho.salesiq||{ready:function(){}};`}
+        </Script>
+        <Script
+          id="zsiqscript"
+          src="https://salesiq.zohopublic.in/widget?wc=siqf5cbb020dad2aaae022a7ce97450b6e92be6fba993e5c4e1a9adeeaa78268ffaea845a1c952b3a4eee4e0b40d01f7554"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );
