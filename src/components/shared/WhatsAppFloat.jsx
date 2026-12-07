@@ -11,7 +11,7 @@ export default function WhatsAppFloat() {
       onClick={() => trackWhatsApp('float_button')}
       aria-label="Chat on WhatsApp"
       style={{
-        position: 'fixed', bottom: 24, right: 24, zIndex: 500,
+        position: 'fixed', bottom: 88, right: 14, zIndex: 500,
         width: 52, height: 52, borderRadius: '50%',
         background: '#25D366',
         display: 'flex', alignItems: 'center', justifyContent: 'center',
