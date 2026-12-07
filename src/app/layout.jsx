@@ -27,9 +27,6 @@ import WhatsAppFloat from '@/components/shared/WhatsAppFloat';
 import Analytics from '@/components/shared/Analytics';
 import CookieConsent from '@/components/shared/CookieConsent';
 import Script from 'next/script';
-import dynamic from 'next/dynamic';
-
-const ChatWidget = dynamic(() => import('@/components/shared/ChatWidget'), { ssr: false });
 
 export const viewport = { };
 
@@ -77,7 +74,6 @@ export default function RootLayout({ children }) {
         <CommonCTA />
         <Footer />
         <WhatsAppFloat />
-        <ChatWidget />
         <CookieConsent />
         <Analytics />
         <Script id="gtm-script" strategy="afterInteractive" dangerouslySetInnerHTML={{ __html: `
