@@ -96,7 +96,21 @@ export default function RootLayout({ children }) {
           gtag('config', '${GAD_ID}');
         ` }} />
         <Script id="zsiq-init" strategy="afterInteractive">
-          {`window.$zoho=window.$zoho||{};$zoho.salesiq=$zoho.salesiq||{ready:function(){}};`}
+        {`
+          window.$zoho=window.$zoho||{};
+          $zoho.salesiq=$zoho.salesiq||{};
+          window.dataLayer=window.dataLayer||[];
+          $zoho.salesiq.ready=function(){
+            var leadSent=false;
+            function siqLead(method){
+              if(leadSent) return;
+              leadSent=true;
+              window.dataLayer.push({ event: 'generate_lead', lead_source: 'salesiq_chat', method: method });
+            }
+            try { $zoho.salesiq.visitor.chat(function(){ siqLead('chat'); }); } catch(e) {}
+            try { $zoho.salesiq.visitor.offlineMessage(function(){ siqLead('offline_message'); }); } catch(e) {}
+          };
+        `}
         </Script>
         <Script
           id="zsiqscript"
