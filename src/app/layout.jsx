@@ -110,6 +110,9 @@ export default function RootLayout({ children }) {
             try { $zoho.salesiq.visitor.chat(function(){ siqLead('chat'); }); } catch(e) {}
             try { $zoho.salesiq.visitor.offlineMessage(function(){ siqLead('offline_message'); }); } catch(e) {}
           };
+          $zoho.salesiq.afterReady=function(){
+            try { if (localStorage.getItem('cookie-consent') === 'accepted') { $zoho.salesiq.privacy.updateCookieConsent(['analytics', 'performance']); } } catch(e) {}
+          };
         `}
         </Script>
         <Script
