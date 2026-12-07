@@ -17,6 +17,7 @@ export default function CookieConsent() {
 
   const accept = () => {
     try { localStorage.setItem('cookie-consent', 'accepted'); } catch {}
+    try { window.$zoho?.salesiq?.privacy?.updateCookieConsent(['analytics', 'performance']); } catch {}
     setVisible(false);
   };
 
